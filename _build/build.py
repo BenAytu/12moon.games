@@ -489,6 +489,8 @@ PAGES.append(page("/404.html", "Page not found – 12 Moon Games", "This page do
 (OUT / "app-ads.txt").write_text("google.com, pub-6252919364842437, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
 (OUT / ".nojekyll").write_text("", encoding="utf-8")
+# Google Search Console ownership (URL-prefix property https://12moon.games/). Keep, or verification is lost.
+(OUT / "googlef2a6f1ba00c140c7.html").write_text("google-site-verification: googlef2a6f1ba00c140c7.html", encoding="utf-8")
 # Hosted on Hostinger (LiteSpeed/Apache): 404 page and permanent redirects for retired URLs.
 REDIRECTS = {
     "/apps/": "/tv-mirror/",
