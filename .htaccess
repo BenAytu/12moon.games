@@ -1,0 +1,11 @@
+ErrorDocument 404 /404.html
+DirectoryIndex index.html
+Options -Indexes
+
+RewriteEngine On
+RewriteRule ^apps/?$ /tv-mirror/ [R=301,L,NE]
+RewriteRule ^contact/?$ /about/#contact [R=301,L,NE]
+RewriteRule ^games/?$ /games/residuus/ [R=301,L,NE]
+RewriteRule ^games/hollow/?$ /games/residuus/ [R=301,L,NE]
+RewriteRule ^games/horror-mall/?$ /games/residuus/ [R=301,L,NE]
+RewriteRule ^games/toilet-survivor/?$ /games/residuus/ [R=301,L,NE]

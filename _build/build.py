@@ -4,13 +4,18 @@ Run: python -I build.py <output_dir>
 Every page shares one header/footer; content lives in PAGES below.
 """
 import sys
+from datetime import date
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from guides import GUIDE_PAGES, ARTICLES, TR_GUIDE  # noqa: E402
 
 OUT = Path(sys.argv[1])
 SITE = "https://12moon.games"
 EMAIL = "benaytu@12moon.games"
 ADSENSE = "ca-pub-6252919364842437"
-UPDATED = "14 November 2026"
+UPDATED = "2 December 2026"
+PLAY = "https://play.google.com/store/apps/details?id=com.twelvemoongames.tvmirror"
 
 CSS = """
 :root{--bg:#111;--panel:#1a1a1a;--panel2:#212121;--line:#2c2c2c;--fg:#cfcfcf;--hi:#fff;--muted:#8d8d8d;--gold:#ffd36e;--badge:#2f3a72;--badgefg:#dfe5ff}
@@ -125,7 +130,7 @@ footer.site a:hover{color:var(--hi)}
 
 LOGO = """<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffd36e"/><stop offset="1" stop-color="#f5a623"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="#1c1c1c" stroke="#3a3a3a" stroke-width="2"/><path d="M40 14a20 20 0 1 0 10 32 16 16 0 1 1-10-32z" fill="url(#g)"/></svg>"""
 
-NAV = [("/games/", "Games"), ("/apps/", "Apps"), ("/about/", "About"), ("/contact/", "Contact")]
+NAV = [("/tv-mirror/", "TV Mirror"), ("/guides/", "Guides"), ("/games/residuus/", "Games"), ("/about/", "About")]
 
 ICON_ARROW = '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M10 7.5v9l7-4.5z" fill="#000"/></svg>'
@@ -137,12 +142,12 @@ ICON_LAPTOP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 ICON_WIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>'
 ICON_CAST = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4"/><circle cx="3.5" cy="19.5" r=".8" fill="currentColor"/></svg>'
 
-GAME_NAME = "Hollow"  # working title; change here only
-GAME_URL = "/games/hollow/"
+GAME_NAME = "RESIDUUS"
+GAME_URL = "/games/residuus/"
 
 APPS = [
-    dict(href="/tv-mirror/", name="TV Mirror: Screen Mirroring", img="/img/tv-mirror.jpg", badge="New",
-         platform="Android TV · Google TV", status="Coming soon to Google Play",
+    dict(href="/tv-mirror/", name="TV Mirror: Screen Mirroring", img="/img/tv-mirror.jpg", badge="Out now",
+         platform="Android TV · Google TV", status="On Google Play",
          desc="Turn your Android TV or Google TV into a screen mirroring receiver. Show your iPhone, iPad, Mac, Windows PC or Android phone on the big screen over Wi-Fi, smoothly and with nothing to install on the device you mirror from."),
 ]
 GAMES = [
@@ -154,7 +159,7 @@ GAMES = [
 
 def feature(p, cta="Learn more", heading="h2"):
     return f"""<a class="feature" href="{p['href']}">
-<span class="badge{' gold' if p['badge'] == 'New' else ''}">{p['badge']}</span>
+<span class="badge{' gold' if p['badge'] == 'Out now' else ''}">{p['badge']}</span>
 <div class="shot"><img src="{p['img']}" alt="{p['name']} cover art" width="1024" height="500" loading="lazy"></div>
 <div class="body"><span class="platform">{p['platform']}</span><{heading}>{p['name']}</{heading}><p>{p['desc']}</p><span class="pill">{cta} {ICON_PLAY}</span></div>
 </a>"""
@@ -203,7 +208,7 @@ def page(path, title, description, body, lang="en", section=None, image="/img/tv
 </div></main>
 <footer class="site"><div class="wrap">
 <div class="fb">{LOGO}<div>© 2026, 12 Moon Games<br>Independent apps and games from Istanbul, Türkiye</div></div>
-<nav aria-label="Footer"><a href="/games/">Games</a><a href="/apps/">Apps</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy Policy</a><a href="/tv-mirror/privacy/">TV Mirror Privacy</a><a href="/tv-mirror/terms/">TV Mirror Terms</a></nav>
+<nav aria-label="Footer"><a href="/tv-mirror/">TV Mirror</a><a href="/guides/">Guides</a><a href="/games/residuus/">Games</a><a href="/about/">About</a><a href="/about/#contact">Contact</a><a href="/privacy/">Privacy Policy</a><a href="/tv-mirror/privacy/">TV Mirror Privacy</a><a href="/tv-mirror/terms/">TV Mirror Terms</a></nav>
 </div></footer>
 </body>
 </html>
@@ -216,7 +221,16 @@ def page(path, title, description, body, lang="en", section=None, image="/img/tv
     return path
 
 
-TVM_CRUMB = '<div class="crumbs"><a href="/">Home</a> › <a href="/apps/">Apps</a> › <a href="/tv-mirror/">TV Mirror</a></div>'
+def fill(text):
+    return text.replace("%EMAIL%", EMAIL).replace("%PLAY%", PLAY)
+
+
+def nice_date(iso):
+    d = date.fromisoformat(iso)
+    return f"{d.day} {d.strftime('%B')} {d.year}"
+
+
+TVM_CRUMB = '<div class="crumbs"><a href="/">Home</a> › <a href="/tv-mirror/">TV Mirror</a></div>'
 GUIDES = '<div class="links">' + "".join([
     lbox("/tv-mirror/iphone-ipad/", ICON_APPLE, "iPhone &amp; iPad", "Screen Mirroring in Control Center"),
     lbox("/tv-mirror/mac/", ICON_LAPTOP, "Mac", "Mirror or extend your display"),
@@ -225,58 +239,36 @@ GUIDES = '<div class="links">' + "".join([
     lbox("/tv-mirror/troubleshooting/", ICON_HELP, "Troubleshooting", "TV not showing, no sound, stutter"),
     lbox("/tv-mirror/faq/", ICON_HELP, "FAQ", "Price, devices, privacy, quality"),
 ]) + "</div>"
-CONTACT_BOXES = '<div class="links">' + "".join([
-    lbox("/contact/", ICON_MAIL, "Email us", "We read every message"),
-    lbox("/contact/#testers", ICON_TEST, "Become a tester", "Play our games before release"),
-    lbox("/tv-mirror/troubleshooting/", ICON_HELP, "TV Mirror help", "Guides and troubleshooting"),
-]) + "</div>"
+ARTICLES_SORTED = sorted(ARTICLES, key=lambda a: a["date"], reverse=True)
+
+
+def article_cards(items):
+    return '<div class="cards">' + "".join(
+        f'<div class="card"><span class="tag">Guide</span><h3><a href="/guides/{a["slug"]}/">{a["h1"]}</a></h3><p>{a["summary"]}</p></div>'
+        for a in items) + "</div>"
+
 
 PAGES = []
 
-# ------------------------------------------------------------------ home
+# ------------------------------------------------------------------ home (kept simple on purpose)
 PAGES.append(page("/", "12 Moon Games – indie games and apps for your phone and TV",
-    f"12 Moon Games is a small independent studio from Istanbul making {GAME_NAME}, an online co-op horror game set in an abandoned mine, and TV Mirror, a screen mirroring app for Android TV and Google TV.",
+    f"12 Moon Games is a small independent studio from Istanbul. We make TV Mirror, a screen mirroring app for Android TV and Google TV, and {GAME_NAME}, an online co-op horror game.",
 f"""<h1 class="sr">12 Moon Games: indie games and apps</h1>
+{feature(APPS[0], "See TV Mirror")}
 {feature(GAMES[0], "See the game")}
-{feature(APPS[0])}
-
-<p class="intro">12 Moon Games is an independent studio from Istanbul that makes fun, polished games for your phone and simple, useful apps for your TV. Here is what we are working on.</p>
-
-<h2>Games</h2>
-<p>Our first big game is an online co-op horror game for phones, built to be played with friends and voice chat. Grab a helmet lamp and stay together.</p>
-<div class="tiles">{"".join(tile(g) for g in GAMES)}<a class="tile" href="{GAME_URL}#creature"><div class="shot"><img src="/img/game-creature.jpg" alt="" width="1024" height="500" loading="lazy"></div>Meet the creature<small>It hunts by sound</small></a></div>
-
-<h2>Apps</h2>
-<p>TV Mirror turns an Android TV or Google TV into a screen mirroring receiver for iPhone, iPad, Mac, Windows PC and Android, with nothing to install on the device you mirror from. New to screen mirroring? Our step-by-step guides explain exactly what to tap on each device.</p>
-<div class="tiles">{"".join(tile(a) for a in APPS)}<a class="tile" href="/tv-mirror/"><div class="shot"><img src="/img/tv-mirror-home.jpg" alt="" width="1280" height="720" loading="lazy"></div>The TV Mirror home screen<small>See how it works</small></a></div>
+<h2>Guides</h2>
 {GUIDES}
-
-<h2>Get in touch</h2>
-<p>We are a tiny team, so every app gets the same treatment: do one thing well, keep it fast, and respect your privacy. Have an idea, a bug report or want to test our games early? Say hi.</p>
-{CONTACT_BOXES}
+<p><a href="/guides/">All guides and articles</a></p>
 """, section="/"))
-
-# ------------------------------------------------------------------ apps
-PAGES.append(page("/apps/", "Apps by 12 Moon Games – TV Mirror for Android TV",
-    "Apps by 12 Moon Games: TV Mirror, a screen mirroring receiver for Android TV and Google TV that works with iPhone, iPad, Mac, Windows and Android.",
-f"""<div class="crumbs"><a href="/">Home</a> › Apps</div>
-<h1>Apps</h1>
-<p class="lead">Simple, focused apps that make the screens in your home more useful. No accounts, no clutter.</p>
-{feature(APPS[0])}
-<h2>TV Mirror guides</h2>
-<p>Step-by-step instructions for every device you can mirror from, plus fixes for the most common problems.</p>
-{GUIDES}
-<div class="note">TV Mirror is installed only on your TV. iPhone, iPad and Mac use their built-in Screen Mirroring, Windows uses Chrome or Edge, and Android uses its built-in Cast button.</div>
-""", section="/apps/"))
 
 # ------------------------------------------------------------------ tv mirror overview
 PAGES.append(page("/tv-mirror/", "TV Mirror – screen mirroring for Android TV and Google TV",
     "TV Mirror lets you mirror iPhone, iPad, Mac, Windows PC and Android screens to an Android TV or Google TV over Wi-Fi, with nothing to install on the sending device.",
-f"""<div class="crumbs"><a href="/">Home</a> › <a href="/apps/">Apps</a> › TV Mirror</div>
+f"""<div class="crumbs"><a href="/">Home</a> › TV Mirror</div>
 <div class="cover"><img src="/img/tv-mirror.jpg" alt="TV Mirror: a phone mirrored to a TV in a living room" width="1024" height="500"></div>
 <div class="app-head"><img src="/img/tv-mirror-icon.png" alt="" width="72" height="72"><div><span class="platform">Android TV · Google TV</span><h1>TV Mirror: Screen Mirroring</h1></div></div>
 <p class="lead">Mirror your phone, tablet or computer to your TV. Smoothly, over your home Wi-Fi, with nothing to install on the device you mirror from.</p>
-<p><span class="tag">Coming soon to Google Play</span></p>
+<p><a class="btn" href="{PLAY}">Get it on Google Play {ICON_PLAY}</a></p>
 
 <h2>What it does</h2>
 <p>TV Mirror is an app you install on your TV, not on your phone. Once it is open, your TV shows up in the screen mirroring menus that are already built into your devices:</p>
@@ -292,212 +284,36 @@ f"""<div class="crumbs"><a href="/">Home</a> › <a href="/apps/">Apps</a> › T
 <p>Türkçe kurulum rehberi için: <a href="/tv-mirror/tr/">TV Mirror Türkçe kullanım rehberi</a>.</p>
 
 <h2>Built for smooth playback</h2>
-<p>Screen mirroring over Wi-Fi has to deal with a network that is never perfectly steady. Many mirroring apps try to show every frame the instant it arrives, which looks fine for a second and then stutters whenever Wi-Fi hiccups. TV Mirror deliberately keeps a small, steady buffer, usually well under a second, and plays frames at an even pace. The result is a picture that stays smooth during videos, presentations and games, with sound kept in sync with the image.</p>
+<p>Screen mirroring over Wi-Fi has to deal with a network that is never perfectly steady. Many mirroring apps try to show every frame the instant it arrives, which looks fine for a second and then stutters whenever Wi-Fi hiccups. TV Mirror deliberately keeps a small, steady buffer, usually well under a second, and plays frames at an even pace. The result is a picture that stays smooth during videos, presentations and games, with sound kept in sync with the image. <a href="/guides/screen-mirroring-lag-wifi-tips/">Why mirroring lags, and how to fix it</a>.</p>
 <div class="table"><table>
 <tr><th>From</th><th>How it connects</th><th>Picture</th><th>Sound</th></tr>
 <tr><td>iPhone, iPad</td><td>Screen Mirroring (Control Center)</td><td>Up to the device's mirroring resolution</td><td>Yes</td></tr>
 <tr><td>Mac</td><td>Screen Mirroring (Control Center / menu bar)</td><td>Up to 1080p</td><td>Yes</td></tr>
-<tr><td>Windows PC</td><td>Chrome or Edge, address shown on the TV</td><td>Up to 1080p, up to 60 fps</td><td>Yes, lossless stereo when you share system audio</td></tr>
+<tr><td>Windows PC</td><td>Chrome or Edge, address shown on the TV</td><td>Up to 1080p, up to 60 fps</td><td>Yes, when you share a tab or the entire screen with audio</td></tr>
 <tr><td>Android</td><td>Cast / Screen Cast (Google Cast built into the TV)</td><td>Handled by Google Cast</td><td>Handled by Google Cast</td></tr>
 </table></div>
 
 <h2>Requirements</h2>
 <ul>
-<li>An Android TV or Google TV running Android 8.0 or newer.</li>
+<li>An Android TV or Google TV running Android 8.0 or newer. <a href="/guides/is-my-tv-an-android-tv/">How to check what your TV runs</a>.</li>
 <li>The TV and the device you mirror from on the <strong>same Wi-Fi network</strong>.</li>
 <li>TV Mirror <strong>open on the TV</strong> while you mirror. It does not run in the background, so when you close it your TV disappears from the lists.</li>
 <li>For Windows: an up-to-date Google Chrome or Microsoft Edge.</li>
 </ul>
 
+<h2>Free, with an option to remove ads</h2>
+<p>TV Mirror is free. The free version may show a short ad when the app opens, never while you are mirroring. A one-time purchase in the app removes ads for good.</p>
+
 <h2>Privacy by design</h2>
 <p>Your screen and sound travel directly from your device to your TV inside your home network. They are never sent to us or to any server, recorded or stored. TV Mirror has no accounts and no cloud service. Details are in the <a href="/tv-mirror/privacy/">TV Mirror privacy policy</a> and the <a href="/tv-mirror/terms/">terms of service</a>.</p>
 
 <h2>Need help?</h2>
-<p>See <a href="/tv-mirror/troubleshooting/">troubleshooting</a> and the <a href="/tv-mirror/faq/">FAQ</a>, or <a href="/contact/">contact us</a>.</p>
-""", section="/apps/"))
+<p>See <a href="/tv-mirror/troubleshooting/">troubleshooting</a>, the <a href="/tv-mirror/faq/">FAQ</a> and our <a href="/guides/">guides</a>, or <a href="/about/#contact">contact us</a>.</p>
+""", section="/tv-mirror/"))
 
-# ------------------------------------------------------------------ iphone
-PAGES.append(page("/tv-mirror/iphone-ipad/", "How to mirror an iPhone or iPad to Android TV – TV Mirror guide",
-    "Step-by-step: mirror your iPhone or iPad screen to an Android TV or Google TV with TV Mirror and Screen Mirroring in Control Center.",
-f"""{TVM_CRUMB}
-<h1>Mirror an iPhone or iPad to your TV</h1>
-<p class="lead">You don't need an Apple TV or any extra app on your iPhone. TV Mirror makes your Android TV or Google TV appear in the iPhone's own Screen Mirroring menu.</p>
-
-<h2>Before you start</h2>
-<ul>
-<li>Connect the iPhone or iPad and the TV to the <strong>same Wi-Fi network</strong>. A guest network usually will not work, because guest networks keep devices from seeing each other.</li>
-<li>Open <strong>TV Mirror</strong> on the TV and leave it on its home screen. The top of the screen shows <em>Ready to mirror</em> and the name your TV uses.</li>
-</ul>
-
-<h2>Steps</h2>
-<ol class="steps">
-<li>Open <strong>Control Center</strong>. On iPhones without a Home button, swipe down from the top-right corner. On models with a Home button, swipe up from the bottom edge.</li>
-<li>Tap <strong>Screen Mirroring</strong>, the icon with two overlapping rectangles.</li>
-<li>Choose your TV from the list. It appears with the name shown on the TV, followed by <em>(TV Mirror)</em>, for example <code>Living Room (TV Mirror)</code>.</li>
-<li>Your screen appears on the TV within a few seconds. Turn the phone sideways to fill the screen when watching videos or photos.</li>
-</ol>
-
-<h2>Stop mirroring</h2>
-<p>Open Control Center again, tap <strong>Screen Mirroring</strong> and then <strong>Stop Mirroring</strong>. Closing TV Mirror on the TV also ends the session.</p>
-
-<h2>Tips</h2>
-<ul>
-<li><strong>Sound:</strong> audio plays through the TV while mirroring. Use the TV remote for volume.</li>
-<li><strong>Portrait vs. landscape:</strong> in portrait, the TV shows your screen in the middle with bars on the sides. This is normal, because the image keeps its shape and is never stretched.</li>
-<li><strong>Protected video:</strong> some streaming apps block screen mirroring for copyright reasons. Their video may stay black or the app may refuse to play while mirroring. This is decided by the app, not by TV Mirror.</li>
-<li><strong>Do Not Disturb:</strong> notifications are mirrored too. Turn on a Focus mode if you are presenting.</li>
-</ul>
-
-<div class="note">TV not in the list? Check that TV Mirror is open on the TV, that both devices are on the same Wi-Fi, and see <a href="/tv-mirror/troubleshooting/">troubleshooting</a>.</div>
-""", section="/apps/"))
-
-# ------------------------------------------------------------------ mac
-PAGES.append(page("/tv-mirror/mac/", "How to mirror a Mac to Android TV – TV Mirror guide",
-    "Mirror a MacBook or iMac screen to an Android TV or Google TV with TV Mirror and macOS Screen Mirroring, or use the TV as a second display.",
-f"""{TVM_CRUMB}
-<h1>Mirror a Mac to your TV</h1>
-<p class="lead">MacBook, iMac or Mac mini: your Mac can send its screen to the TV with the Screen Mirroring feature that is already part of macOS.</p>
-
-<h2>Before you start</h2>
-<ul>
-<li>The Mac and the TV must be on the same Wi-Fi network.</li>
-<li>Open <strong>TV Mirror</strong> on the TV and keep it open.</li>
-</ul>
-
-<h2>Steps</h2>
-<ol class="steps">
-<li>Click <strong>Control Center</strong> in the menu bar at the top right of the screen (the icon with two toggles).</li>
-<li>Click <strong>Screen Mirroring</strong>.</li>
-<li>Select your TV, shown as <em>TV name (TV Mirror)</em>.</li>
-<li>Choose <strong>Mirror Built-in Display</strong> to show the same picture on both screens, or <strong>Use As Separate Display</strong> to extend your desktop onto the TV, which is great for presentations or keeping a video on the TV while you work.</li>
-</ol>
-
-<h2>Picture and sound</h2>
-<p>The TV shows your Mac at up to 1080p. Sound switches to the TV automatically while mirroring. If it doesn't, open <strong>System Settings › Sound › Output</strong> and pick the TV.</p>
-<p>For the sharpest text, open <strong>System Settings › Displays</strong>, select the TV and choose a resolution that matches it, for example 1920 × 1080.</p>
-
-<h2>Stop mirroring</h2>
-<p>Open Control Center › Screen Mirroring and click your TV again to disconnect, or simply close TV Mirror on the TV.</p>
-
-<div class="note">Using a work Mac? Some company-managed Macs turn off Screen Mirroring. In that case the option is greyed out and only your IT department can enable it.</div>
-""", section="/apps/"))
-
-# ------------------------------------------------------------------ windows
-PAGES.append(page("/tv-mirror/windows/", "How to mirror a Windows PC to Android TV from Chrome or Edge – TV Mirror guide",
-    "Mirror a Windows laptop or PC to an Android TV or Google TV from Chrome or Edge with TV Mirror. No software to install; includes system audio.",
-f"""{TVM_CRUMB}
-<h1>Mirror a Windows PC to your TV</h1>
-<p class="lead">No download, no driver, no account. Your browser does the work: TV Mirror runs a small web page on your TV that your PC opens over Wi-Fi.</p>
-
-<h2>Before you start</h2>
-<ul>
-<li>Use <strong>Google Chrome</strong> or <strong>Microsoft Edge</strong> on Windows 10 or 11, updated to the latest version.</li>
-<li>Connect the PC and the TV to the same Wi-Fi network, or plug the PC into the same router with a cable.</li>
-<li>Open <strong>TV Mirror</strong> on the TV. In the Windows card it shows an address such as <code>192.168.1.20:9443</code>. Yours will be different.</li>
-</ul>
-
-<h2>Steps</h2>
-<ol class="steps">
-<li>In Chrome or Edge, type the address shown on the TV into the address bar exactly as shown, including <code>:9443</code>, and press Enter. You do not need to type <code>https://</code>.</li>
-<li>The first time, the browser shows a privacy or certificate warning. Click <strong>Advanced</strong> and then <strong>Proceed</strong> (Chrome) or <strong>Continue</strong> (Edge). <a href="#certificate">Why does this appear?</a></li>
-<li>The TV Mirror page opens. Click <strong>Share screen</strong>.</li>
-<li>In the window that opens, choose <strong>Entire screen</strong>, tick <strong>Also share system audio</strong> if you want sound, and click <strong>Share</strong>.</li>
-<li>Your screen appears on the TV. To stop, click <strong>Stop sharing</strong> in the bar at the bottom of the screen or close the tab.</li>
-</ol>
-
-<h2 id="certificate">About the certificate warning</h2>
-<p>Browsers only allow screen sharing on secure (HTTPS) pages. A website on the internet gets its security certificate from a public authority, but your TV is a device in your own home with a private address like 192.168.x.x, which no public authority can certify. TV Mirror therefore creates its own certificate on the TV, and the browser warns you because it doesn't recognise who issued it.</p>
-<p>The connection is still encrypted and stays inside your home network. You only need to accept the warning once per browser. If you ever see this warning for an address that is <em>not</em> the one shown on your TV, don't continue.</p>
-
-<h2>Getting the best result</h2>
-<ul>
-<li><strong>Sound:</strong> audio is sent only if you tick <em>Also share system audio</em> when sharing the <em>entire screen</em>. Sharing a single window cannot include system sound; this is a browser limit.</li>
-<li><strong>Smoothness:</strong> TV Mirror uses your PC's hardware video encoder and sends up to 60 frames per second. If the picture stutters, move closer to the router, use 5 GHz Wi-Fi, or connect the PC with a cable.</li>
-<li><strong>Presentations:</strong> share a single browser tab or window if you only want to show one thing and keep the rest of your screen private.</li>
-<li><strong>Protected video:</strong> streaming services that use copy protection may show a black area when shared. That is the service's choice, not a TV Mirror problem.</li>
-</ul>
-
-<div class="note">Page doesn't open? Check the address and the <code>:9443</code> part, make sure both devices are on the same network, and see <a href="/tv-mirror/troubleshooting/">troubleshooting</a>.</div>
-""", section="/apps/"))
-
-# ------------------------------------------------------------------ android
-PAGES.append(page("/tv-mirror/android/", "How to mirror an Android phone to Android TV or Google TV – TV Mirror guide",
-    "Mirror an Android phone or tablet to an Android TV or Google TV using the built-in Cast / Screen Cast button and Google Cast.",
-f"""{TVM_CRUMB}
-<h1>Mirror an Android phone or tablet to your TV</h1>
-<p class="lead">Good news: Android TV and Google TV already have a Google Cast receiver built in. Your phone can cast its screen to it directly, and TV Mirror's home screen shows you how.</p>
-
-<h2>Steps</h2>
-<ol class="steps">
-<li>Make sure the phone and the TV are on the same Wi-Fi network.</li>
-<li>Swipe down from the top of the screen twice to open <strong>Quick Settings</strong>.</li>
-<li>Tap <strong>Screen Cast</strong>, <strong>Cast</strong> or, on Samsung phones, <strong>Smart View</strong>. If you don't see it, tap the pencil (edit) icon and drag the tile into Quick Settings.</li>
-<li>Choose your TV from the list and confirm with <strong>Start now</strong>.</li>
-</ol>
-
-<h2>If the Cast button is missing</h2>
-<ol class="steps">
-<li>Install or open the <strong>Google Home</strong> app on your phone.</li>
-<li>Select your TV, or add it if it isn't listed yet.</li>
-<li>Tap <strong>Cast my screen</strong>.</li>
-</ol>
-
-<h2>Good to know</h2>
-<ul>
-<li>Android mirroring is handled by Google Cast on your TV, not by TV Mirror itself. Picture quality and delay therefore depend on Google Cast.</li>
-<li>Many video apps such as YouTube have their own Cast button. Using it sends just the video to the TV in full quality, and you can keep using your phone for other things.</li>
-<li>Some phone makers rename the feature, for example <em>Smart View</em>, <em>Screen Mirroring</em> or <em>Wireless Projection</em>, but it does the same job.</li>
-</ul>
-""", section="/apps/"))
-
-# ------------------------------------------------------------------ troubleshooting
-PAGES.append(page("/tv-mirror/troubleshooting/", "TV Mirror troubleshooting – TV not showing, no sound, stutter",
-    "Fix common screen mirroring problems with TV Mirror: TV not in the list, Windows page not opening, no sound, black screen, stuttering or delay.",
-f"""{TVM_CRUMB}
-<h1>Troubleshooting</h1>
-<p class="lead">Most mirroring problems come down to three things: the app isn't open on the TV, the devices aren't on the same network, or the network blocks devices from finding each other. Start at the top.</p>
-
-<h2>My TV doesn't appear in the list</h2>
-<ol class="steps">
-<li><strong>Is TV Mirror open on the TV?</strong> TV Mirror only receives while it is open and on screen. If you pressed Home or opened another app, open it again.</li>
-<li><strong>Same network?</strong> Check the Wi-Fi name on both devices. Phones sometimes jump to mobile data or to a neighbouring network. Dual-band routers are fine: a phone on 5 GHz and a TV on 2.4 GHz from the same router can see each other.</li>
-<li><strong>Guest network or "client isolation"?</strong> Guest Wi-Fi and some office or hotel networks stop devices from talking to each other. Use your main home network, or turn off <em>AP isolation</em> / <em>client isolation</em> in the router settings.</li>
-<li><strong>VPN on the phone or computer?</strong> Some VPN apps block local network traffic. Pause the VPN and try again.</li>
-<li><strong>Restart the basics.</strong> Turn Wi-Fi off and on again on the phone, close and reopen TV Mirror, and if needed restart the router.</li>
-</ol>
-<p>Mesh Wi-Fi systems and some routers filter the "announcement" messages that iPhones and Macs use to find nearby screens. If your TV still doesn't appear, check the router for settings called <em>multicast</em>, <em>mDNS</em> or <em>IGMP snooping</em>.</p>
-
-<h2>The Windows page doesn't open</h2>
-<ul>
-<li>Type the address exactly as shown on the TV, including the number after the colon (<code>:9443</code>).</li>
-<li>Use Chrome or Edge. Other browsers may not support the screen-sharing features TV Mirror needs.</li>
-<li>If Windows asks whether to allow the network to be found, choose <em>Private network</em>. Some security programs block local connections, so try pausing them briefly.</li>
-<li>The TV's address can change after a router restart. Always use the one currently shown on the TV.</li>
-</ul>
-
-<h2>There is no sound</h2>
-<ul>
-<li><strong>Windows:</strong> share the <em>Entire screen</em> and tick <em>Also share system audio</em>. Without that tick the browser sends no sound.</li>
-<li><strong>iPhone/iPad:</strong> check the ring/silent switch and volume, and that the app you're using actually plays sound.</li>
-<li><strong>TV:</strong> check the TV volume and that it isn't muted or set to an external speaker that is switched off.</li>
-</ul>
-
-<h2>The picture is black</h2>
-<p>Apps and websites that play copy-protected video (many movie and TV services) block screen capture. You will see a black area or an error, while everything else mirrors normally. This protection is enforced by the app or website, so no mirroring app can show that content. Use the app's own Cast button or the app on your TV instead.</p>
-
-<h2>The picture stutters or freezes</h2>
-<ul>
-<li>Move the router, the TV or the phone closer, or remove obstacles between them.</li>
-<li>Prefer 5 GHz Wi-Fi, and connect the TV with an Ethernet cable if it has a port.</li>
-<li>Large downloads or other streams on the same network compete for bandwidth.</li>
-</ul>
-
-<h2>There is a short delay</h2>
-<p>That is intentional. TV Mirror keeps a small buffer, usually well under a second, so that short Wi-Fi hiccups don't turn into stutters. For video, photos and presentations this gives a much smoother result. Fast action games are better played on a wired connection or directly on the TV.</p>
-
-<h2>Still stuck?</h2>
-<p>Write to us at <a href="mailto:{EMAIL}">{EMAIL}</a>. Tell us your TV model, what you're mirroring from and what you see, and we'll help.</p>
-""", section="/apps/"))
+# ------------------------------------------------------------------ device guides + troubleshooting (guides.py)
+for path, (title, desc, body) in GUIDE_PAGES.items():
+    PAGES.append(page(path, title, desc, TVM_CRUMB + fill(body), section="/tv-mirror/"))
 
 # ------------------------------------------------------------------ faq
 PAGES.append(page("/tv-mirror/faq/", "TV Mirror FAQ – screen mirroring questions answered",
@@ -512,7 +328,7 @@ f"""{TVM_CRUMB}
 <p>No. iPhone, iPad and Mac use their built-in Screen Mirroring, Windows uses Chrome or Edge, and Android uses its built-in Cast feature. TV Mirror is installed only on the TV.</p>
 
 <h3>Which TVs are supported?</h3>
-<p>TVs and streaming boxes running Android TV or Google TV, version 8.0 or newer. That includes most Sony, TCL, Philips, Hisense, Grundig and Xiaomi Android TVs, Chromecast with Google TV and many other Google TV devices.</p>
+<p>TVs and streaming boxes running Android TV or Google TV, version 8.0 or newer. That includes Sony Bravia and Xiaomi TVs, many TCL, Philips and Grundig models, the Google TV Streamer, Chromecast with Google TV and NVIDIA Shield. Samsung (Tizen), LG (webOS) and Amazon Fire TV don't have Google Play. <a href="/guides/is-my-tv-an-android-tv/">How to check what your TV runs</a>.</p>
 
 <h3>Does it need the internet?</h3>
 <p>Mirroring works inside your home network. Your screen is not sent over the internet. An internet connection is only needed to download the app and, in versions that show ads, to load the ad.</p>
@@ -526,6 +342,12 @@ f"""{TVM_CRUMB}
 <h3>What picture quality can I expect?</h3>
 <p>Up to 1080p. From Windows up to 60 frames per second with lossless stereo sound; from Apple devices at the quality they send for Screen Mirroring.</p>
 
+<h3>Why doesn't my TV appear in the Windows "Cast" (Win + K) list?</h3>
+<p>Windows Cast uses Miracast, which most Android TVs don't support. TV Mirror works through Chrome or Edge instead. See the <a href="/tv-mirror/windows/">Windows guide</a>.</p>
+
+<h3>Why are films black when I mirror?</h3>
+<p>Streaming services block mirroring of protected films. Use their app on the TV or their Cast button. <a href="/guides/black-screen-when-mirroring/">More about this</a>.</p>
+
 <h3>Can two people mirror at the same time?</h3>
 <p>TV Mirror shows one device at a time. When a new device starts mirroring, it takes over from the previous one.</p>
 
@@ -534,73 +356,47 @@ f"""{TVM_CRUMB}
 
 <h3>Is TV Mirror made by Apple, Google or Microsoft?</h3>
 <p>No. TV Mirror is an independent app by 12 Moon Games and is not affiliated with or endorsed by Apple, Google or Microsoft. Product names belong to their owners.</p>
-""", section="/apps/"))
+""", section="/tv-mirror/"))
 
 # ------------------------------------------------------------------ turkish guide
-PAGES.append(page("/tv-mirror/tr/", "TV Mirror Türkçe rehber – Android TV'ye ekran yansıtma",
-    "TV Mirror ile iPhone, iPad, Mac, Windows bilgisayar ve Android telefon ekranını Android TV veya Google TV'ye yansıtma rehberi.",
-"""<div class="crumbs"><a href="/">Ana sayfa</a> › <a href="/apps/">Uygulamalar</a> › <a href="/tv-mirror/">TV Mirror</a> › Türkçe</div>
-<h1>TV Mirror: Ekran Yansıtma rehberi</h1>
-<p class="lead">TV Mirror'ı yalnızca TV'nize kurarsınız. Telefonunuza veya bilgisayarınıza hiçbir şey kurmadan, ev Wi-Fi'nizden ekranınızı TV'ye yansıtırsınız.</p>
+_t, _d, _b = TR_GUIDE
+PAGES.append(page("/tv-mirror/tr/", _t, _d,
+    '<div class="crumbs"><a href="/">Ana sayfa</a> › <a href="/tv-mirror/">TV Mirror</a> › Türkçe</div>' + fill(_b),
+    lang="tr", section="/tv-mirror/"))
 
-<h2>Başlamadan önce</h2>
-<ul>
-<li>TV ile yansıtacağınız cihaz <strong>aynı Wi-Fi ağında</strong> olmalı. Misafir ağlarında çalışmayabilir.</li>
-<li>TV'de <strong>TV Mirror açık</strong> olmalı. Uygulama kapalıyken TV listelerde görünmez.</li>
-</ul>
+# ------------------------------------------------------------------ guides index + articles
+PAGES.append(page("/guides/", "Screen mirroring guides – 12 Moon Games",
+    "Guides and articles about screen mirroring to Android TV and Google TV: step-by-step device guides, Wi-Fi tips, AirPlay vs Google Cast, black screens and more.",
+f"""<div class="crumbs"><a href="/">Home</a> › Guides</div>
+<h1>Guides</h1>
+<p class="lead">Practical, step-by-step help for getting your phone, tablet or computer onto the TV, written by the team behind TV Mirror.</p>
+<h2>Articles</h2>
+{article_cards(ARTICLES_SORTED)}
+<h2>TV Mirror device guides</h2>
+{GUIDES}
+<p>Türkçe: <a href="/tv-mirror/tr/">TV Mirror Türkçe rehber</a></p>
+""", section="/guides/"))
 
-<h2>iPhone ve iPad</h2>
-<ol class="steps">
-<li><strong>Denetim Merkezi</strong>'ni açın (sağ üst köşeden aşağı kaydırın).</li>
-<li><strong>Ekran Yansıtma</strong>'ya dokunun.</li>
-<li>Listeden <em>TV adı (TV Mirror)</em> şeklinde görünen TV'nizi seçin.</li>
-</ol>
+for a in ARTICLES_SORTED:
+    others = [o for o in ARTICLES_SORTED if o is not a][:3]
+    ld = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article",'
+          f'"headline":"{a["h1"]}","datePublished":"{a["date"]}","dateModified":"{a["date"]}",'
+          '"author":{"@type":"Organization","name":"12 Moon Games"},'
+          '"publisher":{"@type":"Organization","name":"12 Moon Games"}}</script>')
+    PAGES.append(page(f"/guides/{a['slug']}/", a["title"], a["desc"],
+f"""<div class="crumbs"><a href="/">Home</a> › <a href="/guides/">Guides</a></div>
+<h1>{a["h1"]}</h1>
+<p class="muted">12 Moon Games · {nice_date(a["date"])}</p>
+{fill(a["body"])}
+<h2>More guides</h2>
+{article_cards(others)}
+{ld}
+""", section="/guides/"))
 
-<h2>Mac</h2>
-<ol class="steps">
-<li>Menü çubuğunda <strong>Denetim Merkezi › Ekran Yansıtma</strong>'yı açın.</li>
-<li>TV'nizi seçin; aynı görüntü için <em>Yerleşik Ekranı Yansıt</em>, masaüstünü genişletmek için <em>Ayrı Ekran Olarak Kullan</em>'ı seçin.</li>
-</ol>
-
-<h2>Windows bilgisayar</h2>
-<ol class="steps">
-<li>Chrome veya Edge'de, TV'de yazan adresi (ör. <code>192.168.1.20:9443</code>) adres çubuğuna yazın.</li>
-<li>İlk seferde çıkan güvenlik uyarısında <strong>Gelişmiş › Devam et</strong>'e tıklayın. TV'niz evinizdeki özel bir cihaz olduğu için tarayıcı sertifikayı tanımaz; bağlantı yine şifrelidir ve evinizin içinde kalır.</li>
-<li><strong>Ekranı paylaş</strong>'a basın, <em>Tüm ekran</em>'ı seçin; ses için <em>Sistem sesini de paylaş</em>'ı işaretleyin.</li>
-</ol>
-
-<h2>Android telefon ve tablet</h2>
-<ol class="steps">
-<li>Hızlı Ayarlar'ı açın (üstten iki kez aşağı kaydırın).</li>
-<li><strong>Ekran Yayınla</strong>, <strong>Yayınla</strong> veya Samsung'da <strong>Smart View</strong>'a dokunun ve TV'nizi seçin.</li>
-<li>Düğme yoksa <strong>Google Home</strong> uygulamasında TV'nizi seçip <strong>Ekranımı yayınla</strong>'ya dokunun.</li>
-</ol>
-
-<h2>Sorun mu var?</h2>
-<ul>
-<li><strong>TV listede yok:</strong> TV Mirror'ın açık olduğundan, iki cihazın aynı ağda olduğundan emin olun; telefondaki VPN'i kapatın, Wi-Fi'yi kapatıp açın.</li>
-<li><strong>Windows'ta ses yok:</strong> <em>Tüm ekran</em>'ı seçip <em>Sistem sesini de paylaş</em>'ı işaretleyin.</li>
-<li><strong>Siyah görüntü:</strong> Telif korumalı video uygulamaları ekran yansıtmayı engeller; bu uygulamanın kendi tercihidir.</li>
-<li><strong>Kısa gecikme:</strong> Görüntünün takılmaması için bilerek saniyenin altında küçük bir tampon kullanılır.</li>
-</ul>
-<p>Yardım için: <a href="mailto:benaytu@12moon.games">benaytu@12moon.games</a> · <a href="/tv-mirror/privacy/">Gizlilik politikası</a> · <a href="/tv-mirror/terms/">Kullanım koşulları</a></p>
-""", lang="tr", section="/apps/"))
-
-# ------------------------------------------------------------------ games
-PAGES.append(page("/games/", f"Games by 12 Moon Games – {GAME_NAME}, online co-op horror",
-    f"Games in development at 12 Moon Games: {GAME_NAME}, an online co-op horror game for 1-4 players set in an abandoned mine.",
-f"""<div class="crumbs"><a href="/">Home</a> › Games</div>
-<h1>Games</h1>
-<p class="lead">Games built to be played together: simple controls, tense moments and plenty of shouting over voice chat.</p>
-{"".join(feature(g, "See the game") for g in GAMES)}
-<h2>Play before release</h2>
-<p>We test every game with real players on Google Play before launch. Want to join? <a href="/contact/#testers">Write to us</a> and we will add you to the test group.</p>
-{CONTACT_BOXES}
-""", section="/games/", image="/img/game-cover.jpg"))
-
+# ------------------------------------------------------------------ game
 PAGES.append(page(GAME_URL, f"{GAME_NAME} – online co-op horror in an abandoned mine",
     f"{GAME_NAME} is an online co-op horror game for 1-4 players: trapped in an abandoned mine on the night shift, restart the machines, reach the lift and escape the creature before the mine is blown at 2 a.m.",
-f"""<div class="crumbs"><a href="/">Home</a> › <a href="/games/">Games</a></div>
+f"""<div class="crumbs"><a href="/">Home</a> › Games</div>
 <div class="cover"><img src="/img/game-cover.jpg" alt="{GAME_NAME} key art: two miners run through a lantern-lit mine while a creature crawls out of the dark" width="1024" height="500"></div>
 <span class="platform">Android · Online co-op · 1-4 players</span>
 <h1>{GAME_NAME}</h1>
@@ -627,22 +423,16 @@ f"""<div class="crumbs"><a href="/">Home</a> › <a href="/games/">Games</a></di
 <li>A ticking night-shift clock: escape before 2 a.m.</li>
 <li>Simple touch controls, tuned for phones</li>
 </ul>
-<p>Want to play it early? <a href="/contact/#testers">Join the test group</a>.</p>
-""", section="/games/", image="/img/game-cover.jpg"))
+<p>Want to play it early? <a href="/about/#contact">Write to us</a> and we'll add you to the test group.</p>
+""", section=GAME_URL, image="/img/game-cover.jpg"))
 
-# old game URLs -> redirect pages
-for old, new in (("/games/horror-mall/", GAME_URL), ("/games/toilet-survivor/", "/games/")):
-    d = OUT / old.strip("/")
-    d.mkdir(parents=True, exist_ok=True)
-    (d / "index.html").write_text(f'<!doctype html><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex"><link rel="canonical" href="{SITE}{new}"><meta http-equiv="refresh" content="0; url={new}"><a href="{new}">This page has moved.</a>', encoding="utf-8")
-
-# ------------------------------------------------------------------ about / contact / privacy
-PAGES.append(page("/about/", "About 12 Moon Games",
-    f"12 Moon Games is a small independent studio from Istanbul, Türkiye, making {GAME_NAME}, an online co-op horror game, and TV Mirror.",
-"""<div class="crumbs"><a href="/">Home</a> › About</div>
+# ------------------------------------------------------------------ about + contact
+PAGES.append(page("/about/", "About 12 Moon Games – contact",
+    f"12 Moon Games is a small independent studio from Istanbul, Türkiye, making TV Mirror for Android TV and {GAME_NAME}, an online co-op horror game. How to contact us.",
+f"""<div class="crumbs"><a href="/">Home</a> › About</div>
 <h1>About 12 Moon Games</h1>
 <p class="lead">We are a small independent studio from Istanbul, Türkiye, founded by developer Aytuğ Bengü.</p>
-<p>12 Moon Games started with small mobile games: quick to learn, fun to share and built by a tiny team that cares about the details. Over time we became just as interested in the screens around the house, which led to <a href="/tv-mirror/">TV Mirror</a>, our app that turns an Android TV or Google TV into a screen mirroring receiver for iPhone, iPad, Mac, Windows and Android.</p>
+<p>12 Moon Games started with small mobile games: quick to learn, fun to share and built by a tiny team that cares about the details. Over time we became just as interested in the screens around the house, which led to <a href="/tv-mirror/">TV Mirror</a>, our app that turns an Android TV or Google TV into a screen mirroring receiver for iPhone, iPad, Mac, Windows and Android. Our next game, <a href="{GAME_URL}">{GAME_NAME}</a>, is an online co-op horror game set in an abandoned mine.</p>
 <h2>What we believe in</h2>
 <ul>
 <li><strong>Do one thing well.</strong> Each app has a clear purpose and no clutter.</li>
@@ -650,29 +440,17 @@ PAGES.append(page("/about/", "About 12 Moon Games",
 <li><strong>Respect for your privacy.</strong> We collect as little as possible and say exactly what we do.</li>
 <li><strong>Listen to players.</strong> Feedback from our users shapes every update.</li>
 </ul>
-<h2>Where to find us</h2>
-<p>Our apps are published on Google Play under the developer name <em>12 Moon Games</em>. For anything else, see the <a href="/contact/">contact page</a>.</p>
-""", section="/about/"))
+<p>Our apps are published on Google Play under the developer name <em>12 Moon Games</em>.</p>
 
-PAGES.append(page("/contact/", "Contact 12 Moon Games",
-    "Contact 12 Moon Games for TV Mirror support, game feedback, testing or business enquiries.",
-f"""<div class="crumbs"><a href="/">Home</a> › Contact</div>
-<h1>Contact</h1>
-<p class="lead">We are a small team and we read every message.</p>
-<p>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
-<h2>TV Mirror support</h2>
-<p>To help us help you quickly, please include:</p>
-<ul>
-<li>Your TV or streaming device model</li>
-<li>What you are mirroring from (for example iPhone 15, MacBook, Windows 11 with Chrome)</li>
-<li>What you expected and what happened instead</li>
-</ul>
-<p>Many common issues are already answered in <a href="/tv-mirror/troubleshooting/">troubleshooting</a> and the <a href="/tv-mirror/faq/">FAQ</a>.</p>
-<h2 id="testers">Testers and feedback</h2>
+<h2 id="contact">Contact</h2>
+<p>We are a small team and we read every message: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+<h3>TV Mirror support</h3>
+<p>To help us help you quickly, please include your TV or streaming device model, what you are mirroring from (for example iPhone 15, MacBook Air, Windows 11 with Chrome), and what you expected and what happened instead. Many common issues are already answered in <a href="/tv-mirror/troubleshooting/">troubleshooting</a> and the <a href="/tv-mirror/faq/">FAQ</a>.</p>
+<h3 id="testers">Testers and feedback</h3>
 <p>Want to try our games or apps before release? Send us the Google account email you use on Google Play and we'll invite you to the test group.</p>
-<h2>Business</h2>
+<h3>Business</h3>
 <p>For partnerships, press and other enquiries, use the same address with a short subject line.</p>
-""", section="/contact/"))
+""", section="/about/"))
 
 PAGES.append(page("/privacy/", "Privacy policy – 12moon.games website",
     "Privacy policy for the 12moon.games website: what data is processed when you visit, cookies and Google advertising.",
@@ -684,7 +462,7 @@ f"""<div class="crumbs"><a href="/">Home</a> › Privacy</div>
 <h2>What we collect</h2>
 <p>This website has no user accounts, contact forms or analytics of our own. We do not ask for or store personal information. If you email us, we use your message and address only to reply.</p>
 <h2>Hosting</h2>
-<p>The site is hosted on GitHub Pages. Like any web server, GitHub may process technical data such as your IP address and browser type to deliver the pages and keep the service secure. See <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
+<p>The site is hosted by Hostinger. Like any web server, it processes technical data such as your IP address and browser type to deliver the pages and keep the service secure, and may keep short-lived server logs for that purpose. See <a href="https://www.hostinger.com/legal/privacy-policy">Hostinger's privacy policy</a>.</p>
 <h2>Advertising and cookies</h2>
 <p>We use Google AdSense to manage advertising for our apps and may show ads on this website in the future. If ads are shown:</p>
 <ul>
@@ -702,7 +480,7 @@ f"""<div class="crumbs"><a href="/">Home</a> › Privacy</div>
 
 # ------------------------------------------------------------------ 404
 PAGES.append(page("/404.html", "Page not found – 12 Moon Games", "This page does not exist.",
-"""<h1>Page not found</h1><p class="lead">The page you are looking for doesn't exist or has moved.</p><p><a class="btn" href="/">Go to the home page</a> <a class="btn ghost" href="/games/">Games</a> <a class="btn ghost" href="/apps/">Apps</a></p>"""))
+"""<h1>Page not found</h1><p class="lead">The page you are looking for doesn't exist or has moved.</p><p><a class="btn" href="/">Go to the home page</a> <a class="btn ghost" href="/tv-mirror/">TV Mirror</a> <a class="btn ghost" href="/guides/">Guides</a></p>"""))
 
 # ------------------------------------------------------------------ static files
 (OUT / "style.css").write_text(CSS.strip() + "\n", encoding="utf-8")
@@ -711,12 +489,31 @@ PAGES.append(page("/404.html", "Page not found – 12 Moon Games", "This page do
 (OUT / "app-ads.txt").write_text("google.com, pub-6252919364842437, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
 (OUT / ".nojekyll").write_text("", encoding="utf-8")
+# Hosted on Hostinger (LiteSpeed/Apache): 404 page and permanent redirects for retired URLs.
+REDIRECTS = {
+    "/apps/": "/tv-mirror/",
+    "/contact/": "/about/#contact",
+    "/games/": GAME_URL,
+    "/games/hollow/": GAME_URL,
+    "/games/horror-mall/": GAME_URL,
+    "/games/toilet-survivor/": GAME_URL,
+}
+(OUT / ".htaccess").write_text(
+    "ErrorDocument 404 /404.html\nDirectoryIndex index.html\nOptions -Indexes\n\n"
+    "RewriteEngine On\n"
+    # exact matches only ("/games/" must not catch "/games/residuus/"); NE keeps "#contact" unescaped
+    + "".join(f"RewriteRule ^{old.strip('/')}/?$ {new} [R=301,L,NE]\n" for old, new in REDIRECTS.items()),
+    encoding="utf-8")
+for old in REDIRECTS:
+    shutil_dir = OUT / old.strip("/")
+    if (shutil_dir / "index.html").exists():
+        (shutil_dir / "index.html").unlink()
 import shutil
 shutil.copytree(Path(__file__).parent / "img", OUT / "img", dirs_exist_ok=True)
 urls = [p for p in PAGES if not p.endswith(".html")] + ["/tv-mirror/privacy/", "/tv-mirror/terms/"]
 (OUT / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls)
+    + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{date.today().isoformat()}</lastmod></url>\n" for u in urls)
     + "</urlset>\n",
     encoding="utf-8",
 )

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why does screen mirroring lag? Wi-Fi tips for smooth mirroring to your TV</title>
+<meta name="description" content="Why screen mirroring stutters or lags on Wi-Fi, and practical fixes: 2.4 vs 5 GHz, router placement, mesh systems, cables, busy networks and realistic expectations.">
+<meta name="google-adsense-account" content="ca-pub-6252919364842437">
+<link rel="canonical" href="https://12moon.games/guides/screen-mirroring-lag-wifi-tips/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Why does screen mirroring lag? Wi-Fi tips for smooth mirroring to your TV">
+<meta property="og:description" content="Why screen mirroring stutters or lags on Wi-Fi, and practical fixes: 2.4 vs 5 GHz, router placement, mesh systems, cables, busy networks and realistic expectations.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://12moon.games/guides/screen-mirroring-lag-wifi-tips/">
+<meta property="og:image" content="https://12moon.games/img/tv-mirror.jpg">
+<meta name="theme-color" content="#111111">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="/style.css?v=2">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="/" aria-label="12 Moon Games home"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffd36e"/><stop offset="1" stop-color="#f5a623"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="#1c1c1c" stroke="#3a3a3a" stroke-width="2"/><path d="M40 14a20 20 0 1 0 10 32 16 16 0 1 1-10-32z" fill="url(#g)"/></svg><span class="word"><span class="w1">12 MOON</span><span class="w2">GAMES</span></span></a>
+<nav class="main" aria-label="Main"><a href="/tv-mirror/">TV Mirror</a><a href="/guides/" aria-current="page">Guides</a><a href="/games/residuus/">Games</a><a href="/about/">About</a></nav>
+</div></header>
+<main><div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › <a href="/guides/">Guides</a></div>
+<h1>Why does screen mirroring lag, and how do you fix it?</h1>
+<p class="muted">12 Moon Games · 2 December 2026</p>
+
+<p class="lead">Mirroring a phone or laptop to a TV looks simple: the picture just appears on the big screen. Behind it, your device has to capture, compress, send and play back up to sixty pictures every second over Wi-Fi. When something on that path slows down, you see stutter, freezes or a picture that runs behind. Here is what is going on, and what actually helps.</p>
+
+<h2>What happens when you mirror</h2>
+<p>Every mirroring technology, whether AirPlay, Google Cast or a browser, follows the same five steps:</p>
+<ol class="steps">
+<li><strong>Capture:</strong> the phone or computer takes a picture of its own screen, many times a second.</li>
+<li><strong>Encode:</strong> a video chip compresses each picture into a video stream, because raw pictures would be far too big to send.</li>
+<li><strong>Send:</strong> the stream travels over your Wi-Fi to the router and from the router to the TV.</li>
+<li><strong>Decode:</strong> the TV's video chip unpacks the stream.</li>
+<li><strong>Display:</strong> the TV shows each picture at the right moment, together with the sound.</li>
+</ol>
+<p>Steps 1, 2, 4 and 5 are done by dedicated chips and are very predictable. Step 3, the Wi-Fi, is not. Wi-Fi shares the air with your neighbours, your other devices and sometimes the microwave. A packet that takes 5 milliseconds one moment can take 80 the next. That unevenness, called <em>jitter</em>, is the main cause of stutter.</p>
+
+<h2>Delay versus stutter: a trade-off</h2>
+<p>A receiver can deal with jitter in two ways. It can show every picture the instant it arrives, which keeps the delay tiny but makes the picture jerk whenever Wi-Fi hiccups. Or it can keep a small reserve of pictures, a <em>buffer</em>, and play them at an even pace, which adds a little delay but rides out short hiccups smoothly.</p>
+<p>TV Mirror deliberately chooses smoothness: it keeps a buffer of well under a second. For films, photos, presentations and most apps you won't notice the delay, but you will notice that the picture doesn't jerk. For fast action games, where every millisecond counts, no Wi-Fi mirroring is ideal; there a cable or playing directly on the TV works better.</p>
+
+<h2>Fix 1: use 5 GHz instead of 2.4 GHz</h2>
+<p>Most routers send two Wi-Fi bands. The 2.4 GHz band reaches further but is slow and crowded: every neighbour's router, Bluetooth device and many household gadgets use it. The 5 GHz band is much faster and less crowded, but its range is shorter and walls weaken it more.</p>
+<ul>
+<li>If your router shows two network names (for example <code>Home</code> and <code>Home-5G</code>), connect both the TV and the phone or laptop to the 5 GHz one.</li>
+<li>If it shows one name for both bands, the router picks the band itself. Being closer to the router usually means you get 5 GHz.</li>
+<li>The two devices don't have to be on the same band to find each other, as long as they are on the same router. But for mirroring, 5 GHz on both sides gives the best result.</li>
+</ul>
+
+<h2>Fix 2: give the TV a cable</h2>
+<p>If your TV or streaming box has an Ethernet port, plug it into the router with a cable. That removes half of the Wi-Fi path at once: the stream then only travels wirelessly from your phone to the router. This is the single most effective change for a smooth picture, especially in larger homes.</p>
+
+<h2>Fix 3: think about where the router is</h2>
+<ul>
+<li>Wi-Fi spreads out from the router like light from a lamp. A router hidden in a cupboard, behind the TV or on the floor in a corner loses a lot of signal.</li>
+<li>Thick walls, floors, mirrors, aquariums and metal cabinets block Wi-Fi. Each wall between the router and the TV costs range.</li>
+<li>Try mirroring in the room where the router is. If it is smooth there and stutters elsewhere, distance is your problem.</li>
+</ul>
+
+<h2>Fix 4: keep the network quiet while you mirror</h2>
+<p>Mirroring needs a steady stream. Large downloads, game updates, cloud photo backups and someone else watching 4K video at the same time all compete for the same air. If the picture stutters only at certain times of day, look for these. Pausing a big download for the duration of a film often makes the difference.</p>
+
+<h2>Fix 5: mesh systems and repeaters</h2>
+<p>Mesh Wi-Fi systems and repeaters extend coverage by passing traffic between several boxes. That is great for browsing, but every extra wireless hop adds delay and jitter. If your phone is connected to one mesh point and the TV to another, the stream may travel through both. Where possible, connect the TV's mesh point to the main router with a cable (often called <em>wired backhaul</em>).</p>
+<p>Some mesh systems also filter the small announcement messages that iPhones and Macs use to find screens (multicast or mDNS). If your TV doesn't appear at all, rather than stuttering, look in the mesh app for settings called <em>multicast</em>, <em>mDNS</em>, <em>Bonjour</em> or <em>IGMP snooping</em>.</p>
+
+<h2>Fix 6: help the sending device</h2>
+<ul>
+<li><strong>Laptops:</strong> plug in the charger. On battery, power saving can slow down the video encoder.</li>
+<li><strong>Phones:</strong> close apps you aren't using and turn off Low Power Mode or Battery Saver while mirroring.</li>
+<li><strong>Windows:</strong> when mirroring a browser video, share just that tab rather than the whole screen. There is less to encode, so the result is smoother.</li>
+</ul>
+
+<h2>Fix 7: restart the chain</h2>
+<p>Routers that have been running for months sometimes become sluggish. If mirroring used to be smooth and suddenly isn't, restart the router, the TV and the phone. It sounds too simple, but it fixes a surprising number of problems.</p>
+
+<h2>What is "normal"?</h2>
+<div class="table"><table>
+<tr><th>What you see</th><th>Normal?</th><th>What to do</th></tr>
+<tr><td>A short delay (under a second) between phone and TV</td><td>Yes</td><td>Nothing. It keeps playback smooth.</td></tr>
+<tr><td>Picture briefly gets softer, then sharp again</td><td>Yes</td><td>The sender lowers quality when Wi-Fi weakens. Improve the signal if it happens often.</td></tr>
+<tr><td>Regular freezes or jerks every few seconds</td><td>No</td><td>Try 5 GHz, move closer, or use a cable for the TV.</td></tr>
+<tr><td>Picture freezes and the connection drops</td><td>No</td><td>Weak signal or a sleeping device. See <a href="/tv-mirror/troubleshooting/#drops">connection drops</a>.</td></tr>
+</table></div>
+
+<h2>In short</h2>
+<p>Mirroring is only as smooth as the Wi-Fi under it. Use 5 GHz, keep the router in the open, give the TV a cable if you can, and keep the network quiet during a film. With those basics in place, mirroring from an iPhone, Mac, Windows PC or Android phone to an Android TV runs smoothly in almost any home.</p>
+<p>Using TV Mirror? Our device guides walk you through each step: <a href="/tv-mirror/iphone-ipad/">iPhone &amp; iPad</a>, <a href="/tv-mirror/mac/">Mac</a>, <a href="/tv-mirror/windows/">Windows</a> and <a href="/tv-mirror/android/">Android</a>.</p>
+
+<h2>More guides</h2>
+<div class="cards"><div class="card"><span class="tag">Guide</span><h3><a href="/guides/airplay-vs-google-cast-vs-miracast/">AirPlay, Google Cast and Miracast: what's the difference?</a></h3><p>The three mirroring technologies in plain language, and which device uses which.</p></div><div class="card"><span class="tag">Guide</span><h3><a href="/guides/is-my-tv-an-android-tv/">Is my TV an Android TV or Google TV? How to check</a></h3><p>A one-minute check, the common brands, and what to do if your TV isn't one.</p></div><div class="card"><span class="tag">Guide</span><h3><a href="/guides/black-screen-when-mirroring/">Why do movies turn black when you mirror your screen?</a></h3><p>Copy protection explained, and three easy ways to still watch on the TV.</p></div></div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Why does screen mirroring lag, and how do you fix it?","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Organization","name":"12 Moon Games"},"publisher":{"@type":"Organization","name":"12 Moon Games"}}</script>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<div class="fb"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffd36e"/><stop offset="1" stop-color="#f5a623"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="#1c1c1c" stroke="#3a3a3a" stroke-width="2"/><path d="M40 14a20 20 0 1 0 10 32 16 16 0 1 1-10-32z" fill="url(#g)"/></svg><div>© 2026, 12 Moon Games<br>Independent apps and games from Istanbul, Türkiye</div></div>
+<nav aria-label="Footer"><a href="/tv-mirror/">TV Mirror</a><a href="/guides/">Guides</a><a href="/games/residuus/">Games</a><a href="/about/">About</a><a href="/about/#contact">Contact</a><a href="/privacy/">Privacy Policy</a><a href="/tv-mirror/privacy/">TV Mirror Privacy</a><a href="/tv-mirror/terms/">TV Mirror Terms</a></nav>
+</div></footer>
+</body>
+</html>

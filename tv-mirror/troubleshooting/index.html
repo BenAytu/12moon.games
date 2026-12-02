@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TV Mirror troubleshooting – TV not showing, no sound, stutter</title>
-<meta name="description" content="Fix common screen mirroring problems with TV Mirror: TV not in the list, Windows page not opening, no sound, black screen, stuttering or delay.">
+<title>TV Mirror troubleshooting – TV not showing, no sound, black screen, stutter</title>
+<meta name="description" content="Fix common screen mirroring problems with TV Mirror on Android TV and Google TV: TV not in the list, Windows page not opening, no sound, black screen, stuttering, delay and disconnects.">
 <meta name="google-adsense-account" content="ca-pub-6252919364842437">
 <link rel="canonical" href="https://12moon.games/tv-mirror/troubleshooting/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="TV Mirror troubleshooting – TV not showing, no sound, stutter">
-<meta property="og:description" content="Fix common screen mirroring problems with TV Mirror: TV not in the list, Windows page not opening, no sound, black screen, stuttering or delay.">
+<meta property="og:title" content="TV Mirror troubleshooting – TV not showing, no sound, black screen, stutter">
+<meta property="og:description" content="Fix common screen mirroring problems with TV Mirror on Android TV and Google TV: TV not in the list, Windows page not opening, no sound, black screen, stuttering, delay and disconnects.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://12moon.games/tv-mirror/troubleshooting/">
 <meta property="og:image" content="https://12moon.games/img/tv-mirror.jpg">
@@ -22,58 +22,89 @@
 <body>
 <header class="site"><div class="wrap">
 <a class="brand" href="/" aria-label="12 Moon Games home"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffd36e"/><stop offset="1" stop-color="#f5a623"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="#1c1c1c" stroke="#3a3a3a" stroke-width="2"/><path d="M40 14a20 20 0 1 0 10 32 16 16 0 1 1-10-32z" fill="url(#g)"/></svg><span class="word"><span class="w1">12 MOON</span><span class="w2">GAMES</span></span></a>
-<nav class="main" aria-label="Main"><a href="/games/">Games</a><a href="/apps/" aria-current="page">Apps</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+<nav class="main" aria-label="Main"><a href="/tv-mirror/" aria-current="page">TV Mirror</a><a href="/guides/">Guides</a><a href="/games/residuus/">Games</a><a href="/about/">About</a></nav>
 </div></header>
 <main><div class="wrap">
-<div class="crumbs"><a href="/">Home</a> › <a href="/apps/">Apps</a> › <a href="/tv-mirror/">TV Mirror</a></div>
+<div class="crumbs"><a href="/">Home</a> › <a href="/tv-mirror/">TV Mirror</a></div>
 <h1>Troubleshooting</h1>
-<p class="lead">Most mirroring problems come down to three things: the app isn't open on the TV, the devices aren't on the same network, or the network blocks devices from finding each other. Start at the top.</p>
+<p class="lead">Most mirroring problems come down to three things: the app isn't open on the TV, the devices aren't on the same network, or the network blocks devices from finding each other. Start with the problem you see and work from the top.</p>
 
-<h2>My TV doesn't appear in the list</h2>
+<div class="links">
+<a class="lbox" href="#not-listed"><span>TV isn't in the list<small>iPhone, iPad, Mac</small></span></a>
+<a class="lbox" href="#windows"><span>Windows page won't open<small>Chrome, Edge</small></span></a>
+<a class="lbox" href="#sound"><span>No sound<small>All devices</small></span></a>
+<a class="lbox" href="#black"><span>Black picture<small>Films and series</small></span></a>
+<a class="lbox" href="#stutter"><span>Stutter or freezes<small>Wi-Fi</small></span></a>
+<a class="lbox" href="#drops"><span>Connection drops<small>Disconnects</small></span></a>
+</div>
+
+<h2 id="not-listed">My TV doesn't appear in the list</h2>
 <ol class="steps">
-<li><strong>Is TV Mirror open on the TV?</strong> TV Mirror only receives while it is open and on screen. If you pressed Home or opened another app, open it again.</li>
-<li><strong>Same network?</strong> Check the Wi-Fi name on both devices. Phones sometimes jump to mobile data or to a neighbouring network. Dual-band routers are fine: a phone on 5 GHz and a TV on 2.4 GHz from the same router can see each other.</li>
-<li><strong>Guest network or "client isolation"?</strong> Guest Wi-Fi and some office or hotel networks stop devices from talking to each other. Use your main home network, or turn off <em>AP isolation</em> / <em>client isolation</em> in the router settings.</li>
-<li><strong>VPN on the phone or computer?</strong> Some VPN apps block local network traffic. Pause the VPN and try again.</li>
-<li><strong>Restart the basics.</strong> Turn Wi-Fi off and on again on the phone, close and reopen TV Mirror, and if needed restart the router.</li>
+<li><strong>Is TV Mirror open on the TV?</strong> TV Mirror only receives while it is open and on screen. If you pressed Home or another app opened, start TV Mirror again and wait until it says <em>Ready to mirror</em>.</li>
+<li><strong>Same network?</strong> Check the Wi-Fi name on both devices. Phones sometimes jump to mobile data or a neighbour's network. Dual-band routers are fine: a phone on 5 GHz and a TV on 2.4 GHz from the same router can see each other.</li>
+<li><strong>Guest network or "client isolation"?</strong> Guest Wi-Fi and many office, hotel and student-housing networks stop devices from talking to each other. Use your main home network, or turn off <em>AP isolation</em> / <em>client isolation</em> in the router settings.</li>
+<li><strong>VPN or "private relay"?</strong> Some VPN apps block local network traffic. Pause the VPN and try again.</li>
+<li><strong>Restart the basics.</strong> Switch Wi-Fi off and on on the phone, close and reopen TV Mirror, and if needed restart the router.</li>
 </ol>
-<p>Mesh Wi-Fi systems and some routers filter the "announcement" messages that iPhones and Macs use to find nearby screens. If your TV still doesn't appear, check the router for settings called <em>multicast</em>, <em>mDNS</em> or <em>IGMP snooping</em>.</p>
+<p><strong>Mesh Wi-Fi and advanced routers:</strong> iPhones and Macs find nearby screens through small "announcement" messages (multicast / mDNS). Some mesh systems and routers filter them. If your TV still doesn't appear, look in the router settings for <em>multicast</em>, <em>mDNS</em>, <em>Bonjour</em> or <em>IGMP snooping</em> and try changing that setting, or connect both devices to the same mesh point. Our <a href="/guides/screen-mirroring-lag-wifi-tips/">Wi-Fi guide</a> explains this in more detail.</p>
 
-<h2>The Windows page doesn't open</h2>
+<h2 id="windows">The Windows page doesn't open</h2>
 <ul>
 <li>Type the address exactly as shown on the TV, including the number after the colon (<code>:9443</code>).</li>
 <li>Use Chrome or Edge. Other browsers may not support the screen-sharing features TV Mirror needs.</li>
-<li>If Windows asks whether to allow the network to be found, choose <em>Private network</em>. Some security programs block local connections, so try pausing them briefly.</li>
+<li>If Windows asks whether this network is public or private, choose <em>Private network</em>. Some security programs block connections to devices at home, so try pausing them briefly.</li>
 <li>The TV's address can change after a router restart. Always use the one currently shown on the TV.</li>
+<li>Seeing the certificate warning every time? That happens when you use a different browser or the TV's address changed. Accepting it once per address and browser is enough. <a href="/tv-mirror/windows/#certificate">Why the warning appears</a>.</li>
 </ul>
 
-<h2>There is no sound</h2>
+<h2 id="sound">There is no sound</h2>
 <ul>
-<li><strong>Windows:</strong> share the <em>Entire screen</em> and tick <em>Also share system audio</em>. Without that tick the browser sends no sound.</li>
-<li><strong>iPhone/iPad:</strong> check the ring/silent switch and volume, and that the app you're using actually plays sound.</li>
-<li><strong>TV:</strong> check the TV volume and that it isn't muted or set to an external speaker that is switched off.</li>
+<li><strong>Windows:</strong> share a <em>tab</em> with <em>Also share tab audio</em>, or the <em>Entire screen</em> with <em>Also share system audio</em>. Sharing a single window never includes sound.</li>
+<li><strong>iPhone/iPad:</strong> check that the app you're using actually plays sound and isn't muted inside the app.</li>
+<li><strong>Mac:</strong> open <em>System Settings › Sound › Output</em> and choose the TV.</li>
+<li><strong>TV:</strong> check the TV volume and that it isn't muted or set to an external speaker or soundbar that is switched off.</li>
 </ul>
 
-<h2>The picture is black</h2>
-<p>Apps and websites that play copy-protected video (many movie and TV services) block screen capture. You will see a black area or an error, while everything else mirrors normally. This protection is enforced by the app or website, so no mirroring app can show that content. Use the app's own Cast button or the app on your TV instead.</p>
+<h2 id="black">The picture is black</h2>
+<p>Apps and websites that play copy-protected video (most movie and series services) block screen capture. You'll see a black area or an error while everything else mirrors normally. This protection is enforced by the app or website, so no mirroring app can show that content. Use the service's app on your TV or the app's own Cast button instead. Full explanation: <a href="/guides/black-screen-when-mirroring/">why movies turn black when you mirror</a>.</p>
+<p>If <em>everything</em> is black, including the home screen, stop mirroring, close TV Mirror, open it again and reconnect.</p>
 
-<h2>The picture stutters or freezes</h2>
+<h2 id="stutter">The picture stutters or freezes</h2>
 <ul>
-<li>Move the router, the TV or the phone closer, or remove obstacles between them.</li>
+<li>Move the router, the TV or the phone closer, or remove obstacles between them. Walls, floors and metal furniture weaken Wi-Fi a lot.</li>
 <li>Prefer 5 GHz Wi-Fi, and connect the TV with an Ethernet cable if it has a port.</li>
-<li>Large downloads or other streams on the same network compete for bandwidth.</li>
+<li>Large downloads, cloud backups and other video streams on the same network compete for bandwidth.</li>
+<li>On a laptop, plug in the charger so that power saving doesn't slow the video encoder.</li>
+</ul>
+<p>Step-by-step Wi-Fi advice: <a href="/guides/screen-mirroring-lag-wifi-tips/">why screen mirroring lags and how to fix it</a>.</p>
+
+<h2>The picture is blurry or small</h2>
+<ul>
+<li><strong>Bars at the sides:</strong> a phone held upright is tall and narrow, so the TV shows it in the middle. Turn the phone sideways and use full screen for videos.</li>
+<li><strong>Soft text from a Mac:</strong> choose a resolution like 1920 × 1080 for the TV in <em>System Settings › Displays</em>.</li>
+<li><strong>Quality drops for a moment:</strong> the sending device lowers quality automatically when Wi-Fi gets weaker. It recovers when the signal improves.</li>
+</ul>
+
+<h2 id="drops">The connection drops after a while</h2>
+<ul>
+<li><strong>The phone locked.</strong> When an iPhone or Android phone locks its screen, mirroring stops showing your content. Set a longer auto-lock time while mirroring.</li>
+<li><strong>TV Mirror was closed.</strong> If another app or the TV's screensaver took over, open TV Mirror again.</li>
+<li><strong>Weak Wi-Fi.</strong> At the edge of the Wi-Fi range, connections drop. Move closer to the router or use a cable for the TV.</li>
 </ul>
 
 <h2>There is a short delay</h2>
 <p>That is intentional. TV Mirror keeps a small buffer, usually well under a second, so that short Wi-Fi hiccups don't turn into stutters. For video, photos and presentations this gives a much smoother result. Fast action games are better played on a wired connection or directly on the TV.</p>
 
+<h2>About ads</h2>
+<p>The free version may show a short ad when TV Mirror opens. Ads are never shown while you are mirroring. A one-time purchase in the app removes them.</p>
+
 <h2>Still stuck?</h2>
-<p>Write to us at <a href="mailto:benaytu@12moon.games">benaytu@12moon.games</a>. Tell us your TV model, what you're mirroring from and what you see, and we'll help.</p>
+<p>Write to us at <a href="mailto:benaytu@12moon.games">benaytu@12moon.games</a>. Tell us your TV model, what you're mirroring from (for example iPhone 15, MacBook Air, Windows 11 with Chrome) and what you see, and we'll help.</p>
 
 </div></main>
 <footer class="site"><div class="wrap">
 <div class="fb"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffd36e"/><stop offset="1" stop-color="#f5a623"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="#1c1c1c" stroke="#3a3a3a" stroke-width="2"/><path d="M40 14a20 20 0 1 0 10 32 16 16 0 1 1-10-32z" fill="url(#g)"/></svg><div>© 2026, 12 Moon Games<br>Independent apps and games from Istanbul, Türkiye</div></div>
-<nav aria-label="Footer"><a href="/games/">Games</a><a href="/apps/">Apps</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy Policy</a><a href="/tv-mirror/privacy/">TV Mirror Privacy</a><a href="/tv-mirror/terms/">TV Mirror Terms</a></nav>
+<nav aria-label="Footer"><a href="/tv-mirror/">TV Mirror</a><a href="/guides/">Guides</a><a href="/games/residuus/">Games</a><a href="/about/">About</a><a href="/about/#contact">Contact</a><a href="/privacy/">Privacy Policy</a><a href="/tv-mirror/privacy/">TV Mirror Privacy</a><a href="/tv-mirror/terms/">TV Mirror Terms</a></nav>
 </div></footer>
 </body>
 </html>
