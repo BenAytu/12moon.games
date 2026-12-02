@@ -173,7 +173,7 @@ def lbox(href, icon, title, sub):
     return f'<a class="lbox" href="{href}">{icon}<span>{title}<small>{sub}</small></span>{ICON_ARROW}</a>'
 
 
-def page(path, title, description, body, lang="en", section=None, image="/img/tv-mirror.jpg"):
+def page(path, title, description, body, lang="en", section=None, image="/img/tv-mirror.jpg", noindex=False):
     nav = "".join(
         f'<a href="{href}"{" aria-current=\"page\"" if section == href else ""}>{label}</a>' for href, label in NAV
     )
@@ -182,6 +182,7 @@ def page(path, title, description, body, lang="en", section=None, image="/img/tv
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{'<meta name="robots" content="noindex, nofollow">' if noindex else ""}
 <title>{title}</title>
 <meta name="description" content="{description}">
 <meta name="google-adsense-account" content="{ADSENSE}">
@@ -477,6 +478,28 @@ f"""<div class="crumbs"><a href="/">Home</a> › Privacy</div>
 <h2>Changes</h2>
 <p>We will update this page and the date above if this policy changes.</p>
 """, section=None))
+
+# ------------------------------------------------------------------ private stats panel
+# Not in PAGES (so not in the sitemap), not linked anywhere, noindex. The Looker Studio report
+# uses viewer credentials: only Google accounts with access to the Analytics property see data.
+PANEL_REPORT = "https://lookerstudio.google.com/embed/reporting/fc065abd-2c11-4a71-b2e7-a486ccf23148/page/TlJ0C"
+page("/panel/", "Panel – 12 Moon Games", "Uygulama istatistikleri (özel).",
+f"""<style>
+.wrap{{max-width:1240px}}
+.panel-frame{{position:relative;width:100%;aspect-ratio:1500/900;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.5)}}
+.panel-frame iframe{{position:absolute;inset:0;width:100%;height:100%;border:0}}
+.panel-links{{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}}
+@media (max-width:700px){{.panel-frame{{aspect-ratio:auto;height:80vh}}}}
+</style>
+<h1>TV Mirror paneli</h1>
+<p class="muted">Özel sayfa. Veriler yalnız TV Mirror Analytics erişimi olan Google hesaplarında görünür; panel isterse o hesapla giriş yapın. Raporlar yaklaşık günde bir güncellenir.</p>
+<div class="panel-frame"><iframe src="{PANEL_REPORT}" title="TV Mirror kullanım istatistikleri" loading="lazy" allowfullscreen referrerpolicy="no-referrer" sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe></div>
+<div class="panel-links">
+<a class="btn ghost" href="{PANEL_REPORT.replace('/embed/', '/')}" target="_blank" rel="noopener">Looker Studio'da aç</a>
+<a class="btn ghost" href="https://console.firebase.google.com/project/tv-mirror-9b18d/analytics" target="_blank" rel="noopener">Firebase</a>
+<a class="btn ghost" href="https://play.google.com/console/u/0/developers/8725253159887085787/app/4973231131294569707/statistics" target="_blank" rel="noopener">Play Console</a>
+</div>
+""", lang="tr", noindex=True)
 
 # ------------------------------------------------------------------ 404
 PAGES.append(page("/404.html", "Page not found – 12 Moon Games", "This page does not exist.",
